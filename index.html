@@ -7,145 +7,248 @@
     <title>Subscription Expense Tracker</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>Subscription Expense Tracker</h1>
-        <p class="subtitle">Manage your recurring subscriptions</p>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="welcome">
+            <p>WELCOME TO YOUR DASHBOARD</p>
+            <h1>Subscription Tracker</h1>
+            <p>Manage your subscriptions. Control your spending.</p>
+        </div>
+    </header>
 
-        <!-- Dashboard -->
-        <div class="dashboard">
-            <div class="card">
-                <h3>Total Monthly Expense</h3>
-                <h2 id="monthlyExpense">₹0.00</h2>
-            </div>
+    <!-- Dashboard Cards -->
+    <section class="dashboard">
 
-            <div class="card">
-                <h3>Active Subscriptions</h3>
-                <h2 id="activeCount">0</h2>
-            </div>
-
-            <div class="card">
-                <h3>Yearly Expense</h3>
-                <h2 id="yearlyExpense">₹0.00</h2>
-            </div>
+        <div class="card">
+            <div class="card-icon">💰</div>
+            <h3>Total Monthly Expense</h3>
+            <h2 id="monthlyExpense">₹0.00</h2>
+            <p>Monthly spending</p>
         </div>
 
-        <!-- Expense Chart -->
-        <section class="subscription-section">
-            <h2>Expense Breakdown</h2>
-            <div id="expenseChart"></div>
-        </section>
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Active Subscriptions</h3>
+            <h2 id="activeCount">0</h2>
+            <p>Currently active</p>
+        </div>
 
-        <!-- My Subscriptions -->
-        <section class="subscription-section">
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Yearly Expense</h3>
+            <h2 id="yearlyExpense">₹0.00</h2>
+            <p>Estimated annual spending</p>
+        </div>
 
-            <div class="section-header">
-                <h2>My Subscriptions</h2>
-                <button onclick="showForm()">+ Add Subscription</button>
+    </section>
+
+    <!-- Expense Breakdown -->
+    <section class="section-card">
+        <div class="section-header">
+            <div>
+                <h2>Expense Breakdown</h2>
+                <p>Understand where your money goes.</p>
+            </div>
+            <div class="section-icon">📈</div>
+        </div>
+
+        <div id="expenseChart"></div>
+    </section>
+
+    <!-- Add Subscription -->
+    <section class="section-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Manage Subscriptions</h2>
+                <p>Add and manage your subscriptions.</p>
             </div>
 
-            <!-- Add Subscription Form -->
-            <form id="subscriptionForm" class="hidden">
+            <button type="button" onclick="showForm()">
+                + Add Subscription
+            </button>
+        </div>
 
-                <input type="text" id="service"
-                    placeholder="Service Name" required>
+        <form id="subscriptionForm" class="hidden">
 
-                <select id="category" required>
-                    <option value="">Select Category</option>
-                    <option>Entertainment</option>
-                    <option>Music</option>
-                    <option>Shopping</option>
-                    <option>Education</option>
-                    <option>Other</option>
-                </select>
+            <h2 id="formTitle">Add New Subscription</h2>
 
-                <input type="number" id="amount"
-                    placeholder="Amount" min="1" step="0.01" required>
+            <label for="service">Service Name</label>
+            <input
+                type="text"
+                id="service"
+                placeholder="Example: Netflix"
+                required
+            >
 
-                <select id="frequency" required>
-                    <option value="Monthly">Monthly</option>
-                    <option value="Yearly">Yearly</option>
-                </select>
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Music">Music</option>
+                <option value="Education">Education</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+            </select>
 
-                <label for="date">Next Billing Date</label>
-                <input type="date" id="date" required>
+            <label for="amount">Amount (₹)</label>
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+                min="1"
+                step="0.01"
+                required
+            >
 
-                <div class="form-buttons">
-                    <button type="submit">Save Subscription</button>
-                    <button type="button" class="cancel-btn"
-                        onclick="hideForm()">Cancel</button>
-                </div>
+            <label for="frequency">Billing Frequency</label>
+            <select id="frequency" required>
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
 
-            </form>
+            <label for="date">Next Billing Date</label>
+            <input type="date" id="date" required>
 
-            <!-- Search and Filter -->
-            <div class="filters">
-
-                <input type="text" id="searchInput"
-                    placeholder="Search subscription..."
-                    oninput="filterSubscriptions()">
-
-                <select id="categoryFilter"
-                    onchange="filterSubscriptions()">
-
-                    <option value="All">All Categories</option>
-                    <option value="Entertainment">Entertainment</option>
-                    <option value="Music">Music</option>
-                    <option value="Shopping">Shopping</option>
-                    <option value="Education">Education</option>
-                    <option value="Other">Other</option>
-
-                </select>
-
+            <div class="form-buttons">
+                <button type="submit">Save Subscription</button>
+                <button type="button" onclick="hideForm()">Cancel</button>
             </div>
 
-            <!-- Subscription Table -->
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Service</th>
-                            <th>Category</th>
-                            <th>Amount</th>
-                            <th>Frequency</th>
-                            <th>Next Billing Date</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+        </form>
 
-                    <tbody id="subscriptionList"></tbody>
-                </table>
+        <!-- Search and Filter -->
+        <div class="filter-section">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search subscriptions..."
+                oninput="filterSubscriptions()"
+            >
+
+            <select
+                id="categoryFilter"
+                onchange="filterSubscriptions()"
+            >
+                <option value="All">All Categories</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Music">Music</option>
+                <option value="Education">Education</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+            </select>
+
+        </div>
+
+        <!-- Subscription Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Frequency</th>
+                        <th>Next Billing</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="subscriptionList">
+                    <tr>
+                        <td colspan="6">Loading subscriptions...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- Upcoming Payments -->
+    <section class="section-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Upcoming Payments</h2>
+                <p>Keep track of your subscription billing dates.</p>
+            </div>
+            <div class="section-icon">📅</div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Amount</th>
+                        <th>Billing Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentList">
+                    <tr>
+                        <td colspan="4">Loading payments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- AI Expense Assistant -->
+    <section class="section-card ai-chat-card">
+
+        <div class="section-header">
+            <div>
+                <h2>🤖 AI Expense Assistant</h2>
+                <p>Ask questions about your subscription expenses.</p>
+            </div>
+            <div class="section-icon">✨</div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="bot-message">
+                Hello! I'm your AI Expense Assistant.
+                Ask me about your monthly expenses,
+                yearly spending or subscriptions.
             </div>
 
-        </section>
+        </div>
 
-        <!-- Upcoming Payments -->
-        <section class="subscription-section payment-section">
+        <form id="chatForm" class="chat-input-area">
 
-            <h2>Upcoming Payments</h2>
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask something about your expenses..."
+                autocomplete="off"
+                required
+            >
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Service</th>
-                            <th>Amount</th>
-                            <th>Billing Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+            <button type="submit" id="sendChatBtn">
+                Send
+            </button>
 
-                    <tbody id="paymentList"></tbody>
-                </table>
-            </div>
+        </form>
 
-        </section>
+    </section>
 
-    </div>
+    <!-- Footer -->
+    <footer>
+        <p>Subscription Expense Tracker | Manage your spending smartly.</p>
+    </footer>
 
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
