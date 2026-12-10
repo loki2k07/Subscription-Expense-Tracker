@@ -1,0 +1,250 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    flex: 1;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.card h3 {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #172554;
+    font-size: 26px;
+}
+
+/* Sections */
+
+.subscription-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #172554;
+}
+
+/* Buttons */
+
+button {
+    background: #172554;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #263d7a;
+}
+
+.edit-btn {
+    background: #2563eb;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.cancel-btn {
+    background: #777;
+}
+
+/* Form */
+
+#subscriptionForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f4f6fb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+#subscriptionForm input,
+#subscriptionForm select {
+    flex: 1 1 180px;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#subscriptionForm label {
+    align-self: center;
+    color: #555;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Search and Filter */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.filters input {
+    flex: 1;
+}
+
+/* Tables */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f4f6fb;
+    color: #172554;
+}
+
+/* Payment Status */
+
+.upcoming {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.due {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.overdue {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Expense Chart */
+
+#expenseChart {
+    margin-top: 25px;
+}
+
+.chart-row {
+    margin-bottom: 20px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.chart-bar-background {
+    width: 100%;
+    height: 14px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    height: 14px;
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .section-header,
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .container {
+        padding: 12px;
+    }
+}
