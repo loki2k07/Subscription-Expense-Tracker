@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000/subscriptions";
+const API_URL = "https://subscription-expense-tracker-api.onrender.com/subscriptions";
 
 let subscriptions = [];
 let editId = null;
