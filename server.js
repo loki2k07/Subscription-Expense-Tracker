@@ -214,6 +214,9 @@ app.delete('/subscriptions/:id', async (req, res) => {
 
 // ---------------- START SERVER ----------------
 
+
+// ---------------- START SERVER ----------------
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
